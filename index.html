@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sri Kumaran Fabrics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly wholesale counter, clear and quick on a phone
+   IDEA: the shop's printed towel catalogue, now with an order slip
+   PICTURE: the towel photos themselves, large, in a tidy grid
+   COLOUR and TYPE: deep maroon + gold from the PDF, white cards; Lato
+   LAYOUT: brand band, sticky category chips, design grid, sticky order bar, order slip */
+:root{color-scheme:light dark;--bg:light-dark(#faf7f2,#16100f);--card:light-dark(#ffffff,#221918);--ink:light-dark(#1f1a19,#f3ece8);--mute:light-dark(#6f6663,#b4a8a3);--line:light-dark(#e7ded5,#3a2e2c);--br:#6E1423;--br2:light-dark(#6E1423,#c9465a);--gold:#B8892B;--goldt:#EBD3A6;--ok:#1f9d4c;--err:light-dark(#b42318,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lato,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px)}
+header.hero{background:var(--br);color:#fff;padding:26px 0 22px}
+.hero h1{font-size:clamp(28px,6vw,44px);line-height:1.05;margin:0;font-weight:900;letter-spacing:.2px;text-wrap:balance}
+.hero p{margin:6px 0 0;color:var(--goldt);font-size:16px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.facts span{background:rgba(255,255,255,.12);border:1px solid rgba(235,211,166,.35);border-radius:999px;padding:6px 12px;font-size:14px}
+.facts b{color:var(--goldt)}
+nav.cats{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.cats .row{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+nav.cats a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px;display:flex;align-items:center;gap:6px}
+nav.cats a b{color:var(--br2)}
+section.cat{padding:22px 0 6px;scroll-margin-top:64px}
+.cat h2{font-size:24px;line-height:1.15;margin:0;font-weight:900}
+.cat .sub{color:var(--mute);font-size:15px;margin:2px 0 14px}
+.cat .sub b{color:var(--br2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.d{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.d.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.ph{aspect-ratio:4/3;background:light-dark(#efe9e1,#2b2120);border:0;padding:0;cursor:zoom-in;display:block;width:100%}
+.ph img{width:100%;height:100%;object-fit:contain;display:block}
+.meta{padding:10px 12px 12px;display:grid;gap:8px}
+.l1{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.code{font-weight:900;font-size:17px}
+.pp{color:var(--br2);font-weight:700;white-space:nowrap}
+.l2{color:var(--mute);font-size:13px}
+.step{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.step .lab{font-size:14px;color:var(--mute)}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.qty button{width:44px;height:44px;border:0;background:transparent;font-size:22px;cursor:pointer;color:var(--br2)}
+.qty button:focus-visible,.btn:focus-visible,nav.cats a:focus-visible,.ph:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.qty output{min-width:34px;text-align:center;font-weight:900;font-size:17px}
+.add{width:100%;height:44px;border-radius:10px;border:1px solid var(--br2);background:transparent;color:var(--br2);font-weight:700;cursor:pointer}
+.bar{position:sticky;bottom:0;z-index:6;background:var(--br);color:#fff;transform:translateY(110%);transition:transform .25s}
+.bar.show{transform:none}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.bar .t{font-size:15px}.bar .t b{font-size:18px;color:var(--goldt)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:10px;border:0;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.gold{background:var(--gold);color:#fff}
+.btn.wa{background:var(--ok);color:#fff;width:100%;font-size:17px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+#order{padding:30px 0 40px;scroll-margin-top:64px}
+.slip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:18px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.slip h2{margin:0 0 4px;font-size:24px;font-weight:900}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:700}
+td.n,th.n{text-align:right;white-space:nowrap}
+tfoot td{font-weight:900;border-bottom:0;font-size:16px}
+.rm{border:0;background:transparent;color:var(--mute);cursor:pointer;font-size:20px;width:36px;height:36px}
+.empty{color:var(--mute);padding:14px 0}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-size:14px;font-weight:700}
+input,textarea{font-size:16px;font-weight:400;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);width:100%}
+input:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.err{color:var(--err);font-size:13px;font-weight:400;min-height:0}
+.note{color:var(--mute);font-size:13px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+footer{background:var(--br);color:var(--goldt);padding:22px 0 calc(22px + 70px);font-size:14px}
+footer b{color:#fff}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(10,6,6,.9);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:80vh;object-fit:contain;border-radius:8px}
+.lb .cap{color:#fff;font-weight:700}
+.lb .x{position:absolute;top:10px;right:10px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
+@media(max-width:760px){.slip{grid-template-columns:1fr}}
+@media(max-width:420px){.row2{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr;gap:10px}.meta{padding:8px}.code{font-size:15px}.qty button{width:38px}.l2{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>Sri Kumaran Fabrics</h1>
+<p>Wholesale towel catalogue · pick designs, add bundles, send your order on WhatsApp</p>
+<div class="facts"><span><b>1 bundle</b> = 60 pcs of one design</span><span>6 colours × 10 pcs each</span><span>Minimum order: <b>1 bundle</b></span></div>
+</div></header>
+<nav class="cats" aria-label="Categories"><div class="wrap row" id="chips"></div></nav>
+<main class="wrap" id="list"></main>
+<section id="order"><div class="wrap">
+<div class="slip">
+<div>
+<h2>Your order</h2>
+<p class="note">Prices are per piece. Each bundle is 60 pieces.</p>
+<div id="lines"></div>
+</div>
+<form id="f" novalidate>
+<label>Your name<input id="nm" autocomplete="name" placeholder="Ravi Kumar"><span class="err" id="e-nm"></span></label>
+<label>Shop name<input id="sh" autocomplete="organization" placeholder="Lakshmi Textiles"><span class="err" id="e-sh"></span></label>
+<div class="row2">
+<label>City<input id="ct" autocomplete="address-level2" placeholder="Madurai"><span class="err" id="e-ct"></span></label>
+<label>Phone<input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210"><span class="err" id="e-ph"></span></label>
+</div>
+<label>Notes (optional)<textarea id="nt" rows="2" placeholder="Delivery by transport, colour preference…"></textarea></label>
+<span class="err" id="e-cart"></span>
+<button class="btn wa" type="submit">Send order on WhatsApp</button>
+<a class="btn wa" id="go" href="#" target="_blank" rel="noopener" style="display:none">Open WhatsApp to send</a>
+<button class="btn ghost" type="button" id="cp">Copy order text</button>
+<p class="note" id="msg">Your order opens in WhatsApp, ready to send to 94429 65223. We confirm stock, delivery and payment on WhatsApp.</p>
+</form>
+</div>
+</div></section>
+<div class="bar" id="bar"><div class="wrap"><div class="t" id="bt"></div><a class="btn gold" href="#order">Review order</a></div></div>
+<footer><div class="wrap"><b>Sri Kumaran Fabrics</b> · Call / WhatsApp 94429 65223<br>Photos show the assorted colours in each bundle.</div></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><button class="x" id="lbx" aria-label="Close">×</button><img id="lbi" alt=""><div class="cap" id="lbc"></div></div>
+<script>
+{
+const D={"shop":"Sri Kumaran Fabrics","phone":"919442965223","bundle":60,"min_bundles":1,"categories":[{"name":"30×60 Plain Check","code":"PC","price":65,"items":[{"code":"PC-01","img":"img/PC-01.jpg"},{"code":"PC-02","img":"img/PC-02.jpg"},{"code":"PC-03","img":"img/PC-03.jpg"},{"code":"PC-04","img":"img/PC-04.jpg"},{"code":"PC-05","img":"img/PC-05.jpg"},{"code":"PC-06","img":"img/PC-06.jpg"},{"code":"PC-07","img":"img/PC-07.jpg"},{"code":"PC-08","img":"img/PC-08.jpg"},{"code":"PC-09","img":"img/PC-09.jpg"},{"code":"PC-10","img":"img/PC-10.jpg"},{"code":"PC-11","img":"img/PC-11.jpg"},{"code":"PC-12","img":"img/PC-12.jpg"},{"code":"PC-13","img":"img/PC-13.jpg"},{"code":"PC-14","img":"img/PC-14.jpg"},{"code":"PC-15","img":"img/PC-15.jpg"},{"code":"PC-16","img":"img/PC-16.jpg"},{"code":"PC-17","img":"img/PC-17.jpg"},{"code":"PC-18","img":"img/PC-18.jpg"},{"code":"PC-19","img":"img/PC-19.jpg"}]},{"name":"30×60 Dobby","code":"DB","price":65,"items":[{"code":"DB-01","img":"img/DB-01.jpg"},{"code":"DB-02","img":"img/DB-02.jpg"},{"code":"DB-03","img":"img/DB-03.jpg"},{"code":"DB-04","img":"img/DB-04.jpg"},{"code":"DB-05","img":"img/DB-05.jpg"},{"code":"DB-06","img":"img/DB-06.jpg"},{"code":"DB-07","img":"img/DB-07.jpg"},{"code":"DB-08","img":"img/DB-08.jpg"},{"code":"DB-09","img":"img/DB-09.jpg"},{"code":"DB-10","img":"img/DB-10.jpg"},{"code":"DB-11","img":"img/DB-11.jpg"},{"code":"DB-12","img":"img/DB-12.jpg"},{"code":"DB-13","img":"img/DB-13.jpg"},{"code":"DB-14","img":"img/DB-14.jpg"},{"code":"DB-15","img":"img/DB-15.jpg"},{"code":"DB-16","img":"img/DB-16.jpg"},{"code":"DB-17","img":"img/DB-17.jpg"},{"code":"DB-18","img":"img/DB-18.jpg"},{"code":"DB-19","img":"img/DB-19.jpg"},{"code":"DB-20","img":"img/DB-20.jpg"}]},{"name":"30×60 Nice Jarigai","code":"NJ","price":46,"items":[{"code":"NJ-01","img":"img/NJ-01.jpg"}]},{"name":"30×60 Nice Kundachi","code":"NK","price":46,"items":[{"code":"NK-01","img":"img/NK-01.jpg"}]},{"name":"30×60 Colour Cool Print","code":"CP","price":72,"items":[{"code":"CP-01","img":"img/CP-01.jpg"}]},{"name":"30×60 Colour Cool","code":"CC","price":66,"items":[{"code":"CC-01","img":"img/CC-01.jpg"}]}]};
+const SHEET='';const sent={};
+const B=D.bundle, $=s=>document.getElementById(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const idx={};D.categories.forEach(c=>c.items.forEach(it=>idx[it.code]={...it,cat:c.name,price:c.price}));
+let cart={};try{cart=JSON.parse(localStorage.getItem('skf-cart')||'{}')||{}}catch(e){cart={}}
+for(const k in cart)if(!idx[k]||!(cart[k]>0))delete cart[k];
+const save=()=>{try{localStorage.setItem('skf-cart',JSON.stringify(cart))}catch(e){}};
+
+$('chips').innerHTML=D.categories.map(c=>`<a href="#c-${esc(c.code)}">${esc(c.name.replace('30×60 ',''))} <b>${inr(c.price)}</b></a>`).join('');
+$('list').innerHTML=D.categories.map(c=>`<section class="cat" id="c-${esc(c.code)}">
+<h2>${esc(c.name)}</h2>
+<div class="sub"><b>${inr(c.price)}/pc</b> · ${inr(c.price*B)} per bundle of ${B} · ${c.items.length} design${c.items.length>1?'s':''}</div>
+<div class="grid">${c.items.map(it=>`<article class="d" id="d-${esc(it.code)}">
+<button class="ph" data-z="${esc(it.code)}" aria-label="Enlarge ${esc(it.code)}"><img src="${esc(it.img)}" alt="${esc(it.code)} ${esc(c.name)} towels" loading="lazy" decoding="async"></button>
+<div class="meta"><div class="l1"><span class="code">${esc(it.code)}</span><span class="pp">${inr(c.price)}/pc</span></div>
+<div class="l2">${inr(c.price*B)} per bundle</div>
+<div class="step" data-c="${esc(it.code)}"></div></div></article>`).join('')}</div></section>`).join('');
+
+const stepHTML=code=>{const q=cart[code]||0;return q?`<span class="lab">Bundles</span><div class="qty"><button type="button" data-a="-" aria-label="Remove a bundle of ${code}">−</button><output aria-live="polite">${q}</output><button type="button" data-a="+" aria-label="Add a bundle of ${code}">+</button></div>`:`<button type="button" class="add" data-a="+">Add 1 bundle</button>`};
+function render(){
+ document.querySelectorAll('.step').forEach(s=>{s.innerHTML=stepHTML(s.dataset.c);s.closest('.d').classList.toggle('on',!!cart[s.dataset.c])});
+ const ks=Object.keys(cart).sort();let nb=0,amt=0;
+ const rows=ks.map(k=>{const it=idx[k],q=cart[k],a=q*B*it.price;nb+=q;amt+=a;return `<tr><td><b>${esc(k)}</b><br><span class="note">${esc(it.cat)}</span></td><td class="n">${q} × ${B}<br><span class="note">${q*B} pcs</span></td><td class="n">${inr(a)}</td><td class="n"><button class="rm" type="button" data-rm="${esc(k)}" aria-label="Remove ${esc(k)}">×</button></td></tr>`}).join('');
+ $('lines').innerHTML=ks.length?`<table><thead><tr><th>Design</th><th class="n">Bundles</th><th class="n">Amount</th><th></th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>Total</td><td class="n">${nb} bundle${nb>1?'s':''}<br><span class="note">${nb*B} pcs</span></td><td class="n">${inr(amt)}</td><td></td></tr></tfoot></table>`:`<p class="empty">No designs added yet. Tap “Add 1 bundle” under any design.</p>`;
+ $('bt').innerHTML=nb?`<b>${nb}</b> bundle${nb>1?'s':''} · ${nb*B} pcs · <b>${inr(amt)}</b>`:'';
+ $('bar').classList.toggle('show',nb>0);
+ $('go').style.display='none';
+ if(nb>=D.min_bundles)$('e-cart').textContent='';
+ save();return {nb,amt,ks};
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(b){const c=b.closest('.step').dataset.c;cart[c]=Math.max(0,(cart[c]||0)+(b.dataset.a==='+'?1:-1));if(!cart[c])delete cart[c];render();return}
+ const r=e.target.closest('[data-rm]');if(r){delete cart[r.dataset.rm];render();return}
+ const z=e.target.closest('[data-z]');if(z){const it=idx[z.dataset.z];$('lbi').src=it.img;$('lbi').alt=it.code;$('lbc').textContent=`${it.code} · ${it.cat} · ${inr(it.price)}/pc`;$('lb').classList.add('open');$('lbx').focus()}
+});
+const closeLb=()=>$('lb').classList.remove('open');
+$('lbx').addEventListener('click',closeLb);$('lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLb()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+
+const F=['nm','sh','ct','ph'];
+try{const p=JSON.parse(localStorage.getItem('skf-who')||'{}');F.forEach(k=>{if(p[k])$(k).value=p[k]})}catch(e){}
+F.forEach(k=>$(k).addEventListener('input',()=>{$('e-'+k).textContent='';$('go').style.display='none'}));
+function build(){
+ const s=render();
+ const v=Object.fromEntries(F.concat('nt').map(k=>[k,$(k).value.trim()]));
+ const lines=s.ks.map(k=>{const it=idx[k],q=cart[k];return `${k} (${it.cat}) – ${q} bundle${q>1?'s':''} (${q*B} pcs) × ${inr(it.price)}/pc = ${inr(q*B*it.price)}`});
+ const txt=`*New order – ${D.shop}*\nName: ${v.nm}\nShop: ${v.sh}\nCity: ${v.ct}\nPhone: ${v.ph}\n\n${lines.join('\n')}\n\n*Total: ${s.nb} bundle${s.nb>1?'s':''} · ${s.nb*B} pcs · ${inr(s.amt)}*`+(v.nt?`\nNotes: ${v.nt}`:'');
+ return {s,v,txt};
+}
+function check(s,v){
+ let ok=true;const need={nm:'Enter your name',sh:'Enter your shop name',ct:'Enter your city'};
+ for(const k in need){if(!v[k]){$('e-'+k).textContent=need[k];ok=false}}
+ if(v.ph.replace(/\D/g,'').length<10){$('e-ph').textContent='Enter a 10-digit phone number';ok=false}
+ if(s.nb<D.min_bundles){$('e-cart').textContent=`Add at least ${D.min_bundles} bundle to place an order`;ok=false}
+ return ok;
+}
+$('f').addEventListener('submit',e=>{
+ e.preventDefault();const {s,v,txt}=build();if(!check(s,v))return;
+ try{localStorage.setItem('skf-who',JSON.stringify({nm:v.nm,sh:v.sh,ct:v.ct,ph:v.ph}))}catch(e){}
+ const url=`https://wa.me/${D.phone}?text=${encodeURIComponent(txt)}`;
+ if(SHEET&&!sent[txt]){sent[txt]=1;try{const body=JSON.stringify({name:v.nm,shop:v.sh,city:v.ct,phone:v.ph,items:s.ks.map(k=>`${k} x${cart[k]}`).join(', '),bundles:s.nb,pieces:s.nb*B,amount:s.amt,notes:v.nt});
+  if(!(navigator.sendBeacon&&navigator.sendBeacon(SHEET,new Blob([body],{type:'text/plain'}))))fetch(SHEET,{method:'POST',mode:'no-cors',body,keepalive:true}).catch(()=>{})}catch(err){}}
+ const go=$('go');go.href=url;go.style.display='flex';
+ $('msg').textContent='Opening WhatsApp… If it doesn’t open, tap “Open WhatsApp to send”, then press send.';
+ try{window.location.href=url}catch(err){}
+ go.focus();
+});
+$('cp').addEventListener('click',async()=>{const {s,v,txt}=build();if(!check(s,v))return;try{await navigator.clipboard.writeText(txt);$('msg').textContent='Order copied. Paste it in WhatsApp to 94429 65223.'}catch(e){$('msg').textContent='Copy was blocked here. Use the WhatsApp button instead.'}});
+render();
+}
+</script>
+</body>
+</html>
